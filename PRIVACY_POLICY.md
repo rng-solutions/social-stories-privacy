@@ -2,7 +2,7 @@
 
 **Social Stories Creator**
 
-*Last updated: 6 April 2026*
+*Last updated: 2 May 2026*
 
 ## 1. Introduction
 
@@ -19,12 +19,38 @@ When you sign in with Google or Apple, we receive:
 
 We do not receive or store your password.
 
+### 2.1a Subscription Information
+
+To manage premium subscriptions, we process limited subscription metadata, including:
+
+- Your app user identifier (Firebase UID)
+- Subscription tier/status (free, premium, lifetime)
+- Subscription product ID and expiry (when provided)
+- Purchase event identifiers used for webhook deduplication and fraud prevention
+
+Payment card and billing details are handled by Apple App Store / Google Play and are not stored by us.
+
+### 2.1b Privacy Policy Acceptance
+
+When you first sign in, you are asked to review and accept this Privacy Policy. If you accept:
+
+- Your **acceptance date** is stored in our database for compliance and audit purposes
+- Your cloud account is created and you can use all features normally
+
+If you decline:
+
+- **No cloud account is created** and no data is sent to our servers
+- You can continue using the App in **local-only mode** with all content stored on your device
+- You can sign out and sign back in to be prompted again if you change your mind
+
 ### 2.2 Content You Create
 
 The App stores the social stories, images, and associated metadata (titles, descriptions, tags, persons) that you create. This content is stored:
 
 - **Locally** on your device in an SQLite database and the app's file storage
 - **In the cloud** (if you are a premium subscriber and have cloud sync enabled) on Amazon Web Services (AWS) infrastructure — specifically Amazon S3 for images and Amazon RDS (PostgreSQL) for metadata
+
+If you request a cloud data export, the generated export file can include your account metadata and cloud content metadata, plus associated asset files (subject to export limits).
 
 ### 2.3 Device Permissions
 
@@ -36,7 +62,15 @@ The App does **not** access your camera directly, GPS location, contacts, microp
 
 ### 2.4 Automatically Collected Information
 
-We do not use analytics SDKs, advertising trackers, or crash reporting services that collect device or usage data. The App does not collect device identifiers, IP addresses, or browsing history.
+We do not use advertising SDKs or third-party analytics trackers.
+
+To operate and secure the service, we collect limited operational data, including:
+
+- API usage counters (for example API call categories, image upload/download counts, scan-call counts) associated with your user ID
+- Sync and audit records required to deliver cross-device sync correctly
+- Standard server/infrastructure logs (which may include technical request metadata such as timestamps and IP addresses)
+
+We do not collect browsing history from your device.
 
 ## 3. How We Use Your Information
 
@@ -45,7 +79,8 @@ We do not use analytics SDKs, advertising trackers, or crash reporting services 
 | **Authentication** | Account information (name, email, Firebase UID) to identify you and secure your account |
 | **Cloud Sync** | Stories, images, and metadata — synced to our cloud backend so you can access your content across devices (premium subscribers only) |
 | **Content Moderation** | Uploaded images are scanned by AWS Rekognition to detect inappropriate content and maintain a safe environment |
-| **Subscription Management** | Firebase UID and subscription tier to determine feature access |
+| **Subscription Management** | Firebase UID, subscription status, product identifiers, and webhook event metadata to determine feature access and prevent duplicate processing |
+| **Operations & Security** | Minimal service metrics and logs to maintain reliability, enforce limits, diagnose failures, and investigate abuse |
 
 ## 4. Content Moderation
 
@@ -68,16 +103,19 @@ We do **not** sell, rent, or share your personal information with third parties.
 | Service | Purpose | Data Shared |
 |---|---|---|
 | **Firebase Authentication** (Google) | Sign-in and identity verification | Email, name, UID |
-| **Amazon Web Services** | Cloud storage, database, content moderation | Stories, images, metadata (premium sync only) |
-| **Google Play / Apple App Store** | Subscription billing | Managed entirely by the platform; we do not see payment details |
+| **RevenueCat** | Subscription entitlement management and purchase event processing | App user ID, subscription status/entitlements, store transaction metadata |
+| **Amazon Web Services (AWS)** | Cloud storage, database, content moderation, queueing, and infrastructure logging | Stories, images, metadata, operational logs/metrics |
+| **Google Play / Apple App Store** | Subscription billing and store-level subscription state | Managed by the platform/store; we do not store full payment card details |
 
-We do not use any advertising networks or analytics platforms.
+We do not share your data with advertising networks.
 
 ## 7. Data Retention
 
 - **Local data** remains on your device until you delete it or uninstall the App.
 - **Cloud data** (premium subscribers) is retained while your subscription is active. If you downgrade to the free tier, your cloud data is retained for **30 days** and then permanently deleted.
-- **Account information** is retained as long as you have an account. You can request deletion at any time (see Section 9).
+- **Usage metrics and sync logs** are retained for up to **90 days** for operations and troubleshooting, then pruned.
+- **Cloud export files** are short-lived and automatically deleted after a limited retention window.
+- **Account and subscription records** are retained while your account is active. You can request deletion at any time (see Section 9).
 
 ## 8. Children's Privacy
 
@@ -88,15 +126,15 @@ The App is not directed at children under 13. We do not knowingly collect person
 You have the right to:
 
 - **Access** your data — all your content is visible within the App
-- **Export** your stories as images directly from the App
-- **Delete** your content — delete individual stories, images, or your entire account
+- **Export** your cloud data — data export includes account/content metadata and associated cloud asset files (subject to export limits)
+- **Delete** your content — delete individual stories, images, and local data on your device
 - **Request account deletion** — contact us at the email below and we will delete your account and all associated cloud data within 30 days
 
 If you are in the EU/EEA, you also have rights under the GDPR including the right to data portability, the right to restrict processing, and the right to lodge a complaint with a supervisory authority.
 
 ## 10. Changes to This Policy
 
-We may update this Privacy Policy from time to time. The "Last updated" date at the top will be revised accordingly. Continued use of the App after changes constitutes acceptance of the updated policy.
+We may update this Privacy Policy from time to time. The "Last updated" date at the top will be revised accordingly. If material changes are made, you may be asked to re-accept the updated policy within the App.
 
 ## 11. Contact
 
